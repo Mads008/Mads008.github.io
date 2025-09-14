@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Milestones in Computer History</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .timeline {
+      position: relative;
+      margin: 2rem 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #0d6efd;
+      transform: translateX(-50%);
+    }
+    .milestone {
+      position: relative;
+      margin-bottom: 2rem;
+      width: 50%;
+      padding: 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+    .milestone.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .milestone-left {
+      left: 0;
+      text-align: right;
+    }
+    .milestone-right {
+      left: 50%;
+    }
+    .milestone .card {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .milestone .card:hover {
+      transform: scale(1.03);
+    }
+    footer {
+      background: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Milestones in Computer History</h1>
+    <p>By: Veridiano, Ahmad D. & Araña, Charles Louise D. | BSCPE-4D</p>
+  </header>
+
+  <!-- Timeline -->
+  <div class="container timeline">
+
+    <!-- 1: ENIAC -->
+    <div class="milestone milestone-left">
+      <div class="card shadow" data-bs-toggle="collapse" data-bs-target="#eniac">
+        <div class="card-body">
+          <h4 class="card-title">ENIAC (1945)</h4>
+          <div id="eniac" class="collapse">
+            <p><strong>Description:</strong> The ENIAC was the first general-purpose electronic digital computer. It replaced electromechanical devices with vacuum tubes for faster computation.</p>
+            <p><strong>Performance Impact:</strong> ENIAC could perform thousands of calculations per second, a revolutionary speed compared to earlier mechanical systems. It demonstrated the practicality of electronic computing, leading to the modern digital computer era.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2: Transistor -->
+    <div class="milestone milestone-right">
+      <div class="card shadow" data-bs-toggle="collapse" data-bs-target="#transistor">
+        <div class="card-body">
+          <h4 class="card-title">Transistor (1947)</h4>
+          <div id="transistor" class="collapse">
+            <p><strong>Description:</strong> The transistor replaced bulky vacuum tubes, offering a smaller, more reliable, and energy-efficient alternative for electronic circuits.</p>
+            <p><strong>Performance Impact:</strong> Transistors drastically improved computer reliability, reduced power consumption, and enabled miniaturization. This shift made personal computers, mobile devices, and advanced electronics possible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3: Integrated Circuit -->
+    <div class="milestone milestone-left">
+      <div class="card shadow" data-bs-toggle="collapse" data-bs-target="#ic">
+        <div class="card-body">
+          <h4 class="card-title">Integrated Circuit (1958)</h4>
+          <div id="ic" class="collapse">
+            <p><strong>Description:</strong> The integrated circuit (IC) combined multiple transistors and components into a single silicon chip, replacing circuits made from individual transistors.</p>
+            <p><strong>Performance Impact:</strong> ICs allowed computers to become smaller, faster, and cheaper. This innovation sparked the microelectronics revolution, leading to the development of modern processors and memory systems.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4: Microprocessor -->
+    <div class="milestone milestone-right">
+      <div class="card shadow" data-bs-toggle="collapse" data-bs-target="#microprocessor">
+        <div class="card-body">
+          <h4 class="card-title">Microprocessor (1971)</h4>
+          <div id="microprocessor" class="collapse">
+            <p><strong>Description:</strong> Intel introduced the 4004 microprocessor, the first single-chip CPU. It replaced systems that needed multiple ICs for computation.</p>
+            <p><strong>Performance Impact:</strong> Microprocessors drastically reduced hardware size and cost while boosting performance. They laid the foundation for personal computers, enabling mass adoption of computing worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5: World Wide Web -->
+    <div class="milestone milestone-left">
+      <div class="card shadow" data-bs-toggle="collapse" data-bs-target="#www">
+        <div class="card-body">
+          <h4 class="card-title">World Wide Web (1991)</h4>
+          <div id="www" class="collapse">
+            <p><strong>Description:</strong> Invented by Tim Berners-Lee, the WWW introduced a global information-sharing system using websites and hyperlinks.</p>
+            <p><strong>Performance Impact:</strong> The web revolutionized communication, research, and business. It transformed computers from isolated tools into gateways for instant global connectivity, enabling today’s digital economy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 | Milestones in Computer History | BSCPE-4D</p>
+  </footer>
+
+  <!-- Bootstrap + Script for animations -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Reveal milestones on scroll
+    const milestones = document.querySelectorAll('.milestone');
+    function showMilestones() {
+      const triggerBottom = window.innerHeight * 0.9;
+      milestones.forEach(milestone => {
+        const top = milestone.getBoundingClientRect().top;
+        if (top < triggerBottom) {
+          milestone.classList.add('show');
+        }
+      });
+    }
+    window.addEventListener('scroll', showMilestones);
+    showMilestones();
+  </script>
+</body>
+</html>
