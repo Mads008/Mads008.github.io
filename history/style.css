@@ -1,0 +1,58 @@
+body {
+  background-color: #f8f9fa;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: white;
+  padding: 2rem 0;
+  text-align: center;
+}
+.timeline {
+  position: relative;
+  margin: 2rem 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #0d6efd;
+  transform: translateX(-50%);
+}
+.milestone {
+  position: relative;
+  margin-bottom: 2rem;
+  width: 50%;
+  padding: 1rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+.milestone.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.milestone-left {
+  left: 0;
+  text-align: right;
+}
+.milestone-right {
+  left: 50%;
+}
+.milestone .card {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.milestone .card:hover {
+  transform: scale(1.03);
+}
+footer {
+  background: #0d6efd;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
